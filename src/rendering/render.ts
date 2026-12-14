@@ -18,6 +18,8 @@ export const remotionEntryPoint = path.join(applicationRoot, 'src', 'remotion', 
 const browserTimeout = 300_000;
 const browserOptions = {
   chromeMode: 'headless-shell' as const,
+  // Optional: use a local Chrome headless shell instead of downloading one (offline / sandboxed machines).
+  browserExecutable: process.env.SLIDESHOW_BROWSER_EXECUTABLE || null,
   chromiumOptions: { ignoreCertificateErrors: true, gl: 'swiftshader' as const },
 };
 
